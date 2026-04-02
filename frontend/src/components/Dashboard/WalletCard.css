@@ -1,0 +1,29 @@
+/* ── WALLET CARD ACTIONS & DETAILS ───────────────────────── */
+.wallet-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
+}
+
+.wallet-last-updated {
+  font-size: var(--font-xs);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  font-size: var(--font-sm);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label { font-weight: 500; color: rgba(255,255,255,0.65); }
+.detail-value { font-family: 'Monaco', monospace; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .wallet-card-actions { grid-template-columns: 1fr; }
+}

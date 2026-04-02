@@ -1,0 +1,119 @@
+/* ── TRANSACTION HISTORY ─────────────────────────────────── */
+.history-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+}
+
+.history-card h3 {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--font-lg);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── EMPTY STATE ─────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-3xl) var(--spacing-lg);
+}
+.empty-state p {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--spacing-md);
+}
+.empty-state span {
+  display: block;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: var(--font-sm);
+}
+
+/* ── LIST ────────────────────────────────────────────────── */
+.transaction-list { display: flex; flex-direction: column; }
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  transition: background 0.2s;
+}
+.transaction-item:last-child { border-bottom: none; }
+.transaction-item:hover { background: rgba(255, 255, 255, 0.05); }
+
+.transaction-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex: 1;
+}
+
+.transaction-icon {
+  font-size: 18px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.transaction-type {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--font-sm);
+}
+.transaction-time {
+  font-size: var(--font-xs);
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 3px;
+}
+
+.transaction-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-xs);
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-size: var(--font-base);
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+.transaction-amount.buy  { color: #ff7b8a; }
+.transaction-amount.sell { color: #4eefc1; }
+
+.transaction-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-xs);
+  font-weight: 500;
+  text-transform: capitalize;
+  color: rgba(255, 255, 255, 0.45);
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+}
+.transaction-status.completed .status-dot { background: var(--success-green); }
+.transaction-status.pending   .status-dot { background: var(--warning-orange); }
+.transaction-status.failed    .status-dot { background: var(--danger-red); }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .transaction-item { flex-direction: column; align-items: flex-start; gap: var(--spacing-md); }
+  .transaction-right { align-items: flex-start; }
+}
