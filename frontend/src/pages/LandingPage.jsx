@@ -49,18 +49,18 @@ export const LandingPage = () => {
   const [priceLoading, setPriceLoading] = useState(true);
 
   useEffect(() => {
-    walletService.getPublicPrice()
+    walletService
+      .getPublicPrice()
       .then(setPriceData)
       .catch(() => {})
       .finally(() => setPriceLoading(false));
   }, []);
 
-  const spot = priceData?.currentPrice;
+  const spot = priceData?.currentPrice ?? 65;
+  const priceUnavailable = !priceLoading && !priceData;
 
   return (
     <div className="lp">
-
-      {/* ── HERO ── */}
       <section className="lp-hero">
         <div className="lp-hero-inner">
           <div className="lp-hero-text">
@@ -70,7 +70,7 @@ export const LandingPage = () => {
               <span className="lp-hero-accent">In Seconds.</span>
             </h1>
             <p className="lp-hero-sub">
-              Aurix lets you invest in real gold digitally — secure wallet,
+              Aurix lets you invest in real gold digitally - secure wallet,
               live rates, instant settlement. Your gold, your rules.
             </p>
             <div className="lp-hero-actions">
@@ -92,7 +92,7 @@ export const LandingPage = () => {
 
             {priceLoading && <div className="lp-price-skeleton" />}
 
-            {!priceLoading && spot && (
+            {!priceLoading && (
               <>
                 <div className="lp-price-main">
                   €{spot.toFixed(2)}
@@ -118,14 +118,13 @@ export const LandingPage = () => {
               </>
             )}
 
-            {!priceLoading && !spot && (
-              <p className="lp-price-error">Market data unavailable</p>
+            {priceUnavailable && (
+              <p className="lp-price-error">Market data unavailable, showing demo price</p>
             )}
           </div>
         </div>
       </section>
 
-      {/* ── STATS BAR ── */}
       <section className="lp-stats">
         <div className="lp-stats-inner">
           <div className="lp-stat">
@@ -150,7 +149,6 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── FEATURES ── */}
       <section className="lp-section">
         <div className="lp-section-inner">
           <p className="lp-section-label">Why Aurix</p>
@@ -167,7 +165,6 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
       <section className="lp-section lp-section-dark">
         <div className="lp-section-inner">
           <p className="lp-section-label lp-label-light">How It Works</p>
@@ -187,7 +184,6 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── CTA BANNER ── */}
       <section className="lp-cta">
         <div className="lp-cta-inner">
           <h2 className="lp-cta-title">Ready to start investing in gold?</h2>
@@ -203,7 +199,6 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
       <footer className="lp-footer">
         <div className="lp-footer-inner">
           <span className="lp-footer-brand">✦ Aurix</span>
@@ -215,7 +210,6 @@ export const LandingPage = () => {
           </div>
         </div>
       </footer>
-
     </div>
   );
 };

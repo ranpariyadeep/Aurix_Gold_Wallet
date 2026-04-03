@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 import { useAuth } from '../hooks/useAuth';
 import { ErrorAlert } from '../components/Common/ErrorAlert';
@@ -84,9 +84,7 @@ export const LoginPage = () => {
         <div className="auth-footer">
           <p>
             Don't have an account?{' '}
-            <a href="/register">
-              Register
-            </a>
+            <Link to="/register">Register</Link>
           </p>
         </div>
       </div>

@@ -23,7 +23,10 @@ const env = {
   RATE_LIMIT_MAX_REQUESTS: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
 
   // CORS
-  CORS_ORIGIN: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(','),
+  CORS_ORIGIN: (process.env.CORS_ORIGIN || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
 
   // Email (Optional)
   SMTP_HOST: process.env.SMTP_HOST,
